@@ -4,19 +4,30 @@ import requests
 from pathlib import Path
 from dotenv import load_dotenv
 
+import os
+import streamlit as st
+
+def _get_env(name: str, default: str = "") -> str:
+    val = os.getenv(name, "")
+    if not val:
+        try:
+            val = st.secrets.get(name, "")
+        except Exception:
+            val = ""
+    return val or default
+
 # Always load .env from the project root
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(ENV_PATH)
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GEMINI_API_KEY = _get_env("GEMINI_API_KEY")
+GROQ_API_KEY = _get_env("GROQ_API_KEY")
+GEMINI_FAST_MODEL = _get_env("GEMINI_FAST_MODEL", "gemini-2.5-flash")
+GEMINI_HEAVY_MODEL = _get_env("GEMINI_HEAVY_MODEL", "gemini-helium")
 
-GEMINI_HEAVY_MODEL = os.getenv("GEMINI_HEAVY_MODEL", "gemini-helium").strip()
-GEMINI_FAST_MODEL = os.getenv("GEMINI_FAST_MODEL", "gemini-3.5-flash-lite").strip()
-GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
 
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b").strip()
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
+OLLAMA_MODEL = _get_env("OLLAMA_MODEL", "llama3.2:1b")
+OLLAMA_HOST = _get_env("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
 
 # Task-based routing table (first working provider/model wins)
 TASK_ROUTES = {
