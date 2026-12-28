@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & API keys (IMPORTANT - never push these!)
+.env
+.streamlit/secrets.toml
+
+# Local database & personal generated data
+data/memory.db
+data/*.db
+data/*.log
+data/comic_images/
+data/research_handoffs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
