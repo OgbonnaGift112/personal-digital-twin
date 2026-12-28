@@ -22,9 +22,11 @@ load_dotenv(ENV_PATH)
 
 GEMINI_API_KEY = _get_env("GEMINI_API_KEY")
 GROQ_API_KEY = _get_env("GROQ_API_KEY")
+
 GEMINI_FAST_MODEL = _get_env("GEMINI_FAST_MODEL", "gemini-2.5-flash")
 GEMINI_HEAVY_MODEL = _get_env("GEMINI_HEAVY_MODEL", "gemini-helium")
 
+GROQ_MODEL = _get_env("GROQ_MODEL", "openai/gpt-oss-120b")
 
 OLLAMA_MODEL = _get_env("OLLAMA_MODEL", "llama3.2:1b")
 OLLAMA_HOST = _get_env("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
